@@ -26,4 +26,4 @@ dev = [
 strict = true
 
 [tool.ruff]
-extend-select = ["I"]
+lint.extend-select = ["I"]

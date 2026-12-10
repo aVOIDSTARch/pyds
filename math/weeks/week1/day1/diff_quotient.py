@@ -5,8 +5,8 @@
 ### Day 1
 
 # Import Statements
-from collections.abc import Callable
 import math
+from collections.abc import Callable
 
 # Difference Quotient
 

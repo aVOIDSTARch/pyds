@@ -1,10 +1,11 @@
 # env_report.py
 # This script generates a report of the current environment setup, including Python version, import paths, and system information.
 
-import sys
 import platform
+import sys
 import sysconfig
-from typing import Any, Dict
+from typing import Any
+
 
 def get_info() -> dict[str, Any]:
     """Retrieve system information"""
