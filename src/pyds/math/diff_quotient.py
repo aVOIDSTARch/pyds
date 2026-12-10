@@ -16,6 +16,8 @@ def difference_quotient(f: Callable[[float], float], x: float, h: float) -> floa
         raise ValueError("h must be non-zero to compute the difference quotient.")
     return (f(x + h) - f(x)) / h
 
+# Callable Functions
+
 def square(x: float) -> float:
     """Return the square of x."""
     return x * x
@@ -28,6 +30,7 @@ def area_of_circle(radius: float) -> float:
     """Return the area of a circle given its radius."""
     return math.pi * radius * radius
 
+# Main Function
 
 def main() -> None:
 
