@@ -12,7 +12,8 @@ from collections.abc import Callable
 
 def difference_quotient(f: Callable[[float], float], x: float, h: float) -> float:
     """Compute the difference quotient of f at x with increment h."""
-
+    if h == 0:
+        raise ValueError("h must be non-zero to compute the difference quotient.")
     return (f(x + h) - f(x)) / h
 
 def square(x: float) -> float:
