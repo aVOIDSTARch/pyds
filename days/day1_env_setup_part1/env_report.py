@@ -15,11 +15,12 @@ def get_info() -> dict[str, Any]:
         "platform": platform.system(),
         "architecture": platform.machine(),
         "implementation": sys.implementation.name,
-        "packages_path": sysconfig.get_paths()['purelib'],
+        "packages_path": sysconfig.get_paths()["purelib"],
         "python_interpreter_path": sys.executable,
         "prefix_matches": prefix_matches,
         "sys_path": sys.path,
     }
+
 
 def print_env_report(sys_info: dict) -> None:
     # Output results
@@ -31,7 +32,7 @@ def print_env_report(sys_info: dict) -> None:
     print(f"{'Packages Path:':<20}{sys_info['packages_path']}")
 
     # Print whether running in a virtual environment
-    if sys_info['prefix_matches']:
+    if sys_info["prefix_matches"]:
         print(f"{'In Venv:':<20}Not running in a virtual environment.")
     else:
         print(f"{'In Venv:':<20}Running in a virtual environment.")
@@ -39,8 +40,9 @@ def print_env_report(sys_info: dict) -> None:
 
     # Print first 5 import search paths
     print("First 5 Import Search Paths:")
-    for i, entry in enumerate(sys_info['sys_path'][:5], start=1):
+    for i, entry in enumerate(sys_info["sys_path"][:5], start=1):
         print(f"{'Directory':<20}#{i}: {entry}")
+
 
 # main function to execute the environment report generation
 def main() -> None:
@@ -49,6 +51,7 @@ def main() -> None:
     print_env_report(get_info())
     print()
     print("Environment Report Generation Complete.")
+
 
 if __name__ == "__main__":
     main()
