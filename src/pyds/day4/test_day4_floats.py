@@ -2,73 +2,65 @@
 
 ## Floats
 
-## Part A: three aliasing bugs
+from decimal import Decimal
+from math import fsum
 
-### Part A1: Confusion-matrix rows that are one row.
-
-#### Buggy version of confusion_matrix that has aliasing issues when initializing the confusion matrix.
-def confusion_matrix_buggy(
-    y_true: list[int], y_pred: list[int], n_classes: int
-) -> list[list[int]]:
-    """Compute the confusion matrix for a multi-class classification problem.
-
-    Args:
-        y_true: A list of true class labels.
-        y_pred: A list of predicted class labels.
-        n_classes: The number of classes."""
-
-    # Initialize the confusion matrix with zeros
-    cm = [[0] * n_classes] * n_classes  # This creates aliasing issues
-
-    # Populate the confusion matrix
-    for true, pred in zip(y_true, y_pred):
-        cm[true][pred] += 1
-
-    return cm
+## Naive Sum
 
 
-#### Corrected version of confusion_matrix that avoids aliasing issues when initializing the confusion matrix.
-def confusion_matrix(
-    y_true: list[int], y_pred: list[int], n_classes: int
-) -> list[list[int]]:
-    """Compute the confusion matrix for a multi-class classification problem.
+def naive_sum(xs: list[float]) -> float:
+    """Compute the sum of a list of float numbers using a naive approach.
 
     Args:
-        y_true: A list of true class labels.
-        y_pred: A list of predicted class labels.
-        n_classes: The number of classes."""
+        numbers: A list of float numbers.
 
-    # Initialize the confusion matrix with zeros
-    cm = [[0 for _ in range(n_classes)] for _ in range(n_classes)]
-
-    # Populate the confusion matrix
-    for true, pred in zip(y_true, y_pred):
-        cm[true][pred] += 1
-
-    return cm
+    Returns:
+        The sum of the numbers in the list.
+    """
+    total = 0.0
+    for number in xs:
+        total += number
+    return total
 
 
-#### Test cases for confusion_matrix function
+### Part B1: Accumulation
 
 
-def test_confusion_matrix_buggy():
-    # Test case 2: All predictions are correct
-    y_true = [0, 1, 1]
-    y_pred = [0, 1, 0]
-    n_classes = 2
-    cm = confusion_matrix_buggy(y_true, y_pred, n_classes)
-    assert cm[0] is cm[1]  # Check that the first row is not an alias of the second row
+def test_accumulation():
+    """Test the accumulation of floating-point numbers."""
+    xs = [0.1] * 10
+    expected_sum = 1.0
+    assert naive_sum(xs) == expected_sum
+    assert sum(xs) == expected_sum  # Using built-in sum for comparison
+    assert fsum(xs) == expected_sum  # Using math.fsum for comparison
 
 
-def test_confusion_matrix():
-    # Test case 2: All predictions are correct
-    y_true = [0, 1, 1]
-    y_pred = [0, 1, 0]
-    n_classes = 2
-    cm = confusion_matrix(y_true, y_pred, n_classes)
-    assert (
-        cm[0] is not cm[1]
-    )  # Check that the first row is not an alias of the second row
-    assert sum(map(sum, cm)) == len(
-        y_true
-    )  # Check that the sum of the confusion matrix equals the number of samples
+### Part B2: Cancellation
+
+
+def test_cancellation():
+    """Test the cancellation of floating-point numbers."""
+    CANCEL = [1e16, 0.1, 0.2, 0.3, -1e16]
+    expected_sum = 1.0
+    assert naive_sum(CANCEL) == expected_sum
+    assert sum(CANCEL) == expected_sum  # Using built-in sum for comparison
+    assert fsum(CANCEL) == expected_sum  # Using math.fsum for comparison
+
+
+### Part B3: Representation
+
+
+def test_representation():
+    """Test the representation of floating-point numbers."""
+    assert fsum([0.1, 0.2]) == 0.3  # Using math.fsum for comparison
+    assert Decimal(0.1) != Decimal("0.1")  # noqa: RUF032 deliberate float-construction trap
+
+
+### Part B4; Design decision
+
+
+def test_design_decision():
+    """Test the design decision of using sun versus fsum in stats.mean."""
+    xs = [0.1] * 10
+    assert sum(xs) == 1.0  # Using sum for comparison
+    assert fsum(xs) == 1.0  # Using math.fsum for comparison
