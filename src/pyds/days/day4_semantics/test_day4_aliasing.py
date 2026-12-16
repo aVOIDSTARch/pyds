@@ -51,7 +51,7 @@ def confusion_matrix(
 #### Test cases for confusion_matrix function
 
 
-def test_confusion_matrix_buggy():
+def test_confusion_matrix_buggy() -> None:
     # Test case 2: All predictions are correct
     y_true = [0, 1, 1]
     y_pred = [0, 1, 0]
@@ -60,7 +60,7 @@ def test_confusion_matrix_buggy():
     assert cm[0] is cm[1]  # Check that the first row is not an alias of the second row
 
 
-def test_confusion_matrix():
+def test_confusion_matrix() -> None:
     # Test case 2: All predictions are correct
     y_true = [0, 1, 1]
     y_pred = [0, 1, 0]
@@ -129,7 +129,7 @@ def clip(xs: list[float], lo: float, hi: float) -> list[float]:
 
 
 #### Test case for clip_buggy function
-def test_clip_buggy():
+def test_clip_buggy() -> None:
     xs = [1.0, 2.0, 3.0, 4.0, 5.0]
     lo = 2.5
     hi = 4.5
@@ -138,7 +138,7 @@ def test_clip_buggy():
 
 
 #### Test case for clip function
-def test_clip():
+def test_clip() -> None:
     xs = [1.0, 2.0, 3.0, 4.0, 5.0]
     lo = 2.5
     hi = 4.5
@@ -200,14 +200,14 @@ def add_feature(
 
 
 ##### Test case for add_feature_buggy function
-def test_add_feature_buggy():
+def test_add_feature_buggy() -> None:
     base1 = {"numeric": ["age", "income"], "categorical": ["city"]}
     new_base = add_feature_buggy(base1, "numeric", "height")
     assert base1 is new_base  # Check that the original dictionary is modified
 
 
 ##### Test case for add_feature function
-def test_add_feature():
+def test_add_feature() -> None:
     base1 = {"numeric": ["age", "income"], "categorical": ["city"]}
     new_base = add_feature(base1, "numeric", "height")
     assert base1 is not new_base  # Check that the original dictionary is not modified

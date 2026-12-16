@@ -22,7 +22,7 @@ def get_info() -> dict[str, Any]:
     }
 
 
-def print_env_report(sys_info: dict) -> None:
+def print_env_report(sys_info: dict[str, str]) -> None:
     # Output results
     print(f"{'Interpreter Path:':<20}{sys_info['python_interpreter_path']}")
     print(f"{'Version:':<20}{sys_info['version']}")
