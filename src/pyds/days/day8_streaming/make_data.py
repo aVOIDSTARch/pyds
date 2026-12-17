@@ -10,25 +10,15 @@ from random import Random
 
 ## Global Variables
 DATA_DIR: Path = Path(__file__).parent / "data"
-filename: str = "rides.csv"
-
-## Generator Functions
-
-""" Generate Ride IDs for a list of 5,000,000 lines"""
-def gen_ride_id():
-  for num in range(1, 5000000):
-    yield num
-
-""" Generate Fare is USD """
-def gen_fare_usd():
-  yield Random(8).lognormvariate(2.7, 0.6)
-
+FILENAME: str = "rides.csv"
 
 ## Main Function
-def main(path: Path):
+def main() -> None:
+  path: Path = (DATA_DIR / FILENAME)
+  rng: Random = Random(8)
   with open(path, "w", encoding="utf-8") as f:
-    f.write(f'{"ride_id":<10} {"fare_usd":<10}')
-    [(f.writelines(f'{ride_id:<10} {fare:<10}')) for ride_id in gen_ride_id for fare in gen_fare_usd]
+    f.write(f'{"ride_id"},{"fare_usd":<10}\n')
+    f.writelines([f'{ride_id},{rng.lognormvariate(2.7, 0.6):.2f}\n' for ride_id in range(1, 5000001)])
 
 if __name__ == "__main__":
   main()
