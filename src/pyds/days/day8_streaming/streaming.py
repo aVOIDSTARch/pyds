@@ -23,30 +23,35 @@ class FaresFile:
 
 # running statistics function
 def running_stats(xs: Iterable[float]) -> dict[str, float]:
-    old_mean: float = 0.0
-    delta: float = 0.0
-    new_mean: float = 0.0
-    sum_sq_dev: float = 0.0
-    minimum: float = inf
-    maximum: float = -inf
-    count: int = 0
 
-    for fare in xs:
-      count += 1
-      minimum = min(fare, minimum)
-      maximum = max(fare, maximum)
-      delta = fare - old_mean
-      new_mean = old_mean + (delta / count)
-      sum_sq_dev += (delta) * (fare - new_mean)
-      old_mean = new_mean
+  old_mean: float = 0.0
+  delta: float = 0.0
+  new_mean: float = 0.0
+  sum_sq_dev: float = 0.0
+  minimum: float = inf
+  maximum: float = -inf
+  count: int = 0
+  results: dict[str, float] = {}
 
-    results: dict[str, float] = {"count": count,
-                                 "mean": new_mean,
-                                 "variance": ( sum_sq_dev / ( count - 1)),
-                                 "min": minimum,
-                                 "max": maximum}
+  for fare in xs:
+    count += 1
+    minimum = min(fare, minimum)
+    maximum = max(fare, maximum)
+    delta = fare - old_mean
+    new_mean = old_mean + (delta / count)
+    sum_sq_dev += (delta) * (fare - new_mean)
+    old_mean = new_mean
 
-    return results
+  if  count < 2:
+    raise ValueError("Calculations require more than one value")
+  else:
+    results = {"count": count,
+                "mean": new_mean,
+                "variance": ( sum_sq_dev / ( count - 1)),
+                "min": minimum,
+                "max": maximum}
+
+  return results
 
 def main() -> None:
   DATA_DIR: Path = Path(__file__).parent / "data"
