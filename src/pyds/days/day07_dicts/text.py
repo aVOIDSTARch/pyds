@@ -36,16 +36,40 @@ def strip_gutenberg(text: str) -> str:
     # return just the book text itself NOT the encapsulation from Project Gutenberg
     return text[starting_index:ending_index]
 
-# remove non-alphabetic characters from text
+# remove non-alphabetic characters from text except quotation marks
 def remove_non_alpha_chars(text: str) -> str:
   result: str = ""
   for char in text:
-    if char.isalpha():
-      result += char
+    if char == "'" or char == '"':
+      result+= char
     else:
-      result += " "
-
+      if char.isalpha():
+        result += char
+      else:
+        result += " "
   return result
+
+# remove quotations not inside contractions
+def remove_quotes_from_tokens(tokens: list[str]) -> list[str]:
+  results_first_pass: list[str] = []
+  results_second_pass: list[str] = []
+  new_token: str = ""
+
+  for token in tokens:
+    if token.startswith(('"', "'")):
+      new_token = token[1:]
+      results_first_pass.append(new_token)
+    else:
+      results_first_pass.append(token)
+
+  for token in results_first_pass:
+    if token.endswith(("'", '"')):
+      new_token = token[:-1]
+      results_second_pass.append(new_token)
+    else:
+      results_second_pass.append(token)
+
+  return results_second_pass
 
 # tokenize text
 def tokenize(text: str) -> list[str]:

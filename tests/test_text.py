@@ -6,9 +6,16 @@
 
 import pytest
 
-from pyds.days.day7_dicts.text import STOPWORDS, jaccard, positions, tokenize, top_k
-from pyds.days.day7_dicts.text import remove_non_alpha_chars as non_alpha
-from pyds.days.day7_dicts.text import strip_gutenberg as strip
+from pyds.days.day07_dicts.text import (
+  STOPWORDS,
+  jaccard,
+  positions,
+  remove_quotes_from_tokens,
+  tokenize,
+  top_k,
+)
+from pyds.days.day07_dicts.text import remove_non_alpha_chars as non_alpha
+from pyds.days.day07_dicts.text import strip_gutenberg as strip
 
 # Test Data
 
@@ -53,7 +60,7 @@ def test_remove_non_alpha_chars():
 
 # test the tokenization function
 def test_tokenize():
-  assert tokenize(non_alpha("I don't want to go there!")) == ["i", "don", "t", "want", "to", "go", "there"]
+  assert tokenize(non_alpha("I don't want to go there!")) == ["i", "don't", "want", "to", "go", "there"]
 
 # test top_k token function
 def test_top_k():
@@ -70,3 +77,8 @@ def test_jaccard():
 # test position list function
 def test_positions():
   assert positions(["the", "dog", "ran", "dog"]) == {"the": [0], "dog": [1, 3], "ran": [2]}
+
+# test quotation removal while leaving contractions intact
+def test_remove_quotes_from_tokens() -> list[str]:
+  assert remove_quotes_from_tokens(["'test1'", '"test2"']) == ["test1", "test2"]
+  assert remove_quotes_from_tokens(["don't"]) == ["don't"]

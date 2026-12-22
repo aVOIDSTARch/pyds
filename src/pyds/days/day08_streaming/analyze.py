@@ -3,7 +3,7 @@
 ## Imports
 from pathlib import Path
 
-from pyds.days.day8_streaming.streaming import running_stats
+from pyds.days.day08_streaming.streaming import running_stats
 
 
 def running_stats_with_gen() -> dict[str, float]:

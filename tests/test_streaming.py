@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from pyds.days.day8_streaming.streaming import FaresFile, running_stats
+from pyds.days.day08_streaming.streaming import FaresFile, running_stats
 from pyds.math.stats import mean, variance
 
 ## Test Data
@@ -22,7 +22,7 @@ generator_1: Generator =  ((float) for float in test_floats_1)
 
 ## test the running_stats function
 def test_running_stats():
-  DATA_DIR: Path = Path(__file__).parent / "../src/pyds/days/day8_streaming/data"
+  DATA_DIR: Path = Path(__file__).parent / "../src/pyds/days/day08_streaming/data"
   FILENAME: str = "rides.csv"
   path: Path = (DATA_DIR / FILENAME)
   file: FaresFile = FaresFile(path)
