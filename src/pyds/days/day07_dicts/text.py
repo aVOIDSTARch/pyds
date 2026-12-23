@@ -53,21 +53,15 @@ def remove_non_alpha_chars(text: str) -> str:
 def remove_quotes_from_tokens(tokens: list[str]) -> list[str]:
   results_first_pass: list[str] = []
   results_second_pass: list[str] = []
-  new_token: str = ""
 
-  for token in tokens:
-    if token.startswith(('"', "'")):
-      new_token = token[1:]
-      results_first_pass.append(new_token)
-    else:
-      results_first_pass.append(token)
-
-  for token in results_first_pass:
-    if token.endswith(("'", '"')):
-      new_token = token[:-1]
-      results_second_pass.append(new_token)
-    else:
-      results_second_pass.append(token)
+  results_first_pass = [
+    token[1:] if token.startswith(('"', "'")) else token
+    for token in tokens
+    ]
+  results_second_pass = [
+    token[:-1] if token.endswith(('"', "'")) else token
+    for token in results_first_pass
+    ]
 
   return results_second_pass
 
@@ -78,14 +72,14 @@ def tokenize(text: str) -> list[str]:
     # return a list of tokens split on the whitespace
     return char_only_text.split()
 
+# remove stopwords from list of strings
+def remove_stopwords(tokens: list[str], stopwords: frozenset[str] = frozenset()) -> list[str]:
+  return [token for token in tokens if token not in stopwords]
+
 # find the top k-amount of words in a text string that is only alpha and whitespace
 def top_k(tokens: list[str], k: int, *, stopwords: frozenset[str] = frozenset()) -> list[tuple[str, int]]:
     # create a Counter object with only teh tokens not in frozen words list
-    counts: Counter[str] = Counter(tokens)
-    # remove stopwords
-    for count in counts:
-      if count[0] in stopwords:
-        del count
+    counts: Counter[str] = Counter(token for token in tokens if token not in stopwords)
     # return k-amount of most common words
     return counts.most_common(k)
 

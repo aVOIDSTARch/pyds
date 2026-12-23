@@ -64,8 +64,8 @@ def test_tokenize():
 
 # test top_k token function
 def test_top_k():
-  assert top_k(TOP_K_TEST, 2,stopwords=STOPWORDS) == [("bird", 3), ("cat", 2)]
-  assert "the" not in top_k(TOP_K_TEST, 2,stopwords=STOPWORDS)
+  assert top_k(TOP_K_TEST, 2, stopwords=STOPWORDS) == [("bird", 3), ("cat", 2)]
+  assert "the" not in {word for word, _ in top_k(TOP_K_TEST, 2)}
 
 # test jaccard function
 def test_jaccard():
