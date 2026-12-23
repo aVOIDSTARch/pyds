@@ -14,3 +14,6 @@ def tokenize(text: str) -> list[str]:
 
 def normalize(text: str) -> str:
   return norm_nfkc(text)
+
+def split_with_regex(text: str) -> list[str]:
+  pass
