@@ -5,6 +5,7 @@
 ## Imports
 from enum import Enum
 
+
 ## Global Datasets
 
 ### Dictionary of Expected Values
@@ -24,6 +25,25 @@ EXPECTED_RESULTS: dict[str, int] = {
   "wrong_type": 97,
   "total_rejects_expected": 1021,
   "total_records": 20000,
+}
+
+# Dictionary to accumulate results and compare the EXPECTED_RESULTS at end of run
+accumulated_results: dict[str, int] = {
+  "bad_enum": 0,
+  "bad_timestamp": 0,
+  "blank_line": 0,
+  "bool_as_number": 0,
+  "duplicate_id": 0,
+  "malformed_json": 0,
+  "missing_field": 0,
+  "non_finite": 0,
+  "not_an_object": 0,
+  "out_of_range": 0,
+  "unknown_field": 0,
+  "valid": 0,
+  "wrong_type": 0,
+  "total_rejects_expected": 0,
+  "total_records": 0,
 }
 
 # Dictionary of result cases and their associated strings of explanations
