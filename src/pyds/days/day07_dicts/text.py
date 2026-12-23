@@ -9,7 +9,7 @@ from pathlib import Path
 
 # Open and scrape file
 DATA_DIR: Path = Path(__file__).parent / "data"
-filenames: dict[str, str] = {"Pride and Prejudice": "pg1342.txt",
+FILENAMES: dict[str, str] = {"Pride and Prejudice": "pg1342.txt",
                     "Sense and Sensibility": "pg161.txt",
                     "Frankenstein": "pg84.txt"}
 
