@@ -3,7 +3,6 @@
 """ Analyze the tokens produced by three Gutenberg Project book files after processing """
 
 # Imports
-from collections import Counter
 
 from pyds.days.day07_dicts.text import FILENAMES as FILES
 from pyds.days.day07_dicts.text import (
@@ -29,9 +28,9 @@ def main() -> None:
 
   all_books_tokens: list[list[str]] = [remove_quotes_from_tokens(tokenize(remove_non_alpha_chars(book))) for book in all_books_no_guten]
 
-  top_10_with_stopwords: list[list[Counter[str]]] = [top_k(token_list, 10, stopwords=STOPWORDS) for token_list in all_books_tokens ]
+  top_10_with_stopwords: list[list[tuple[str, int]]] = [top_k(token_list, 10, stopwords=STOPWORDS) for token_list in all_books_tokens ]
 
-  top_10_without_stopwords: list[list[Counter[str]]] = [top_k(token_list, 10) for token_list in all_books_tokens ]
+  top_10_without_stopwords: list[list[tuple[str, int]]] = [top_k(token_list, 10) for token_list in all_books_tokens ]
 
   print(f"{top_10_with_stopwords} TOP 10 WITH STOPWORDS")
   print(f"{top_10_without_stopwords} TOP 10 WITHOUT STOPWORDS")
