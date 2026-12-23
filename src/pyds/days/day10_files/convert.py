@@ -4,7 +4,7 @@
 
 ## Imports
 from enum import Enum
-
+from pathlib import Path
 
 ## Global Datasets
 
@@ -67,3 +67,10 @@ class PaymentTypes(Enum):
   CARD = "card"
   CASH = "cash"
   APP = "app"
+
+
+## Directories and File Names
+DATA_DIR: Path = Path(__file__).parent / "data"
+INPUT_FILENAME: str = "rides.jsonl"
+VALID_OUTPUT_FILENAME: str = "rides.csv"
+INVALID_OUTPUT_FILENAME: str = "corrupted_records.txt"
