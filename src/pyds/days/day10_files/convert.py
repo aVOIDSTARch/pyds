@@ -43,4 +43,7 @@ RESULTS_CASES: dict[str, str] = {
   "impossible_date": "This date is not possible: ",
 }
 
-PAYMENT_TYPES: Enum = {"card", "cash", "app"}
+class PaymentTypes(Enum):
+  CARD = "card"
+  CASH = "cash"
+  APP = "app"
