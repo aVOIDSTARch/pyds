@@ -42,3 +42,5 @@ RESULTS_CASES: dict[str, str] = {
   "bad_enum": "Value not in enumerated range of values: ",
   "impossible_date": "This date is not possible: ",
 }
+
+PAYMENT_TYPES: Enum = {"card", "cash", "app"}
