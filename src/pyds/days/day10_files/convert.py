@@ -27,7 +27,7 @@ EXPECTED_RESULTS: dict[str, int] = {
   "total_records": 20000,
 }
 
-# Dictionary to accumulate results and compare the EXPECTED_RESULTS at end of run
+### Dictionary to accumulate results and compare the EXPECTED_RESULTS at end of run
 accumulated_results: dict[str, int] = {
   "bad_enum": 0,
   "bad_timestamp": 0,
@@ -46,7 +46,7 @@ accumulated_results: dict[str, int] = {
   "total_records": 0,
 }
 
-# Dictionary of result cases and their associated strings of explanations
+### Dictionary of result cases and their associated strings of explanations
 RESULTS_CASES: dict[str, str] = {
   "valid": "A complete, correct ride.",
   "whole_number_fare": "Fare is not a floating point number.",
@@ -63,6 +63,7 @@ RESULTS_CASES: dict[str, str] = {
   "impossible_date": "This date is not possible: ",
 }
 
+### Enumerated class for the Payment Types accepted in the records
 class PaymentTypes(Enum):
   CARD = "card"
   CASH = "cash"
@@ -74,3 +75,14 @@ DATA_DIR: Path = Path(__file__).parent / "data"
 INPUT_FILENAME: str = "rides.jsonl"
 VALID_OUTPUT_FILENAME: str = "rides.csv"
 INVALID_OUTPUT_FILENAME: str = "corrupted_records.txt"
+
+
+
+## Open all three files in combined with statement
+with (
+    open((DATA_DIR / INPUT_FILENAME), encoding="utf-8") as src,
+    open((DATA_DIR / VALID_OUTPUT_FILENAME), "a", encoding="utf-8") as valid_dest,
+    open((DATA_DIR / INVALID_OUTPUT_FILENAME), "a", encoding="utf-8") as invalid_dest,
+):
+    for line in src:
+        pass
