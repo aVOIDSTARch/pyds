@@ -21,6 +21,18 @@ class Reading(NamedTuple):
     temperature_c: float
     humidity_pct: float
 
-def parse_number(text: str, name: str, low: float, high: float) -> float: ...
-def parse_row(fields: list[str]) -> Reading: ...                       # raises RowError
+## Module Functions
+
+### Parse a Number from a string in the file
+def parse_number(text: str, name: str, low: float, high: float) -> float:
+  pass
+
+### Parse a row in the file for proper values
+#### Raises RowError
+def parse_row(fields: list[str]) -> Reading:
+  pass
+
+### Load and process data from a file
+#### Raises LoaderError
+#### Raises HeaderError
 def load_readings(src: Path, quarantine: Path) -> tuple[list[Reading], Counter[str]]: ...
