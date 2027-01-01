@@ -1,8 +1,11 @@
 # test_batching.py
 
 # Imports
-from pyds.days.day12_generators.batching import sliding_window, batches, epochs
-import itertools, pytest
+import itertools
+
+import pytest
+
+from pyds.days.day12_generators.batching import batches, epochs, sliding_window
 
 # Testing Data
 data: list[float] = [number for number in range(1, 10)]
@@ -25,6 +28,6 @@ def test_batches() -> None:
 
 # Test Epochs
 def test_epochs() -> None:
-  assert len([epoch for epoch in epochs(range(0, 1000), 32, 5)]) == 160
-  epochs_list: list[list[float]] = [epoch for epoch in epochs(range(0, 1000), 32, 5, shuffle=True, seed=12)]
+  assert len([epoch for epoch in epochs(range(1000), 32, 5)]) == 160
+  epochs_list: list[list[float]] = [epoch for epoch in epochs(range(1000), 32, 5, shuffle=True, seed=12)]
   assert epochs_list[0][0] != epochs_list[1][0]

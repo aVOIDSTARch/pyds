@@ -4,7 +4,7 @@
 
 # Imports
 from collections import deque
-from collections.abc import Sequence, Iterator, Iterable
+from collections.abc import Iterable, Iterator, Sequence
 from itertools import islice
 from random import Random
 
@@ -41,7 +41,7 @@ def batches(items: Sequence[float], batch_size: int, *, shuffle: bool = False, s
 
 ## Epoch
 def epochs(items: Sequence[float], batch_size: int, n_epochs: int, *, shuffle: bool = False, seed: int = 0) -> Iterator[list[float]]:
-  for e in range(0, n_epochs):
+  for e in range(n_epochs):
     if shuffle:
       yield from batches(items, batch_size, shuffle=True, seed=12 + e)
     else:

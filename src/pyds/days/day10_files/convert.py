@@ -115,20 +115,17 @@ def validate_record(record: dict[str, object],
     return errors
 
   ### Validate Ride IDs
-  if record["ride_id"]:
-    if isinstance(record["ride_id"], int):
-      # Check for duplicate ID
-      if record["ride_id"] in USED_RECORD_NUMBERS:
+  if record["ride_id"] and isinstance(record["ride_id"], int) and record["ride_id"] in USED_RECORD_NUMBERS:
         errors.append(f"This record number has already appeared in the list - ride_id: {record["ride_id"]}")
         results_dict["duplicate_id"] += 1
       # Check payment type is valid
-      if record["ride_id"] <= 0:
-        errors.append(f"This line has an invalid ride_id {record['ride_id']}")
-        results_dict["out_of_range"]
-    # Check to see if the ride ID value one is represented as a boolean value
-      if isinstance(record["ride_id"], bool):
-        errors.append(f"This ride ID value is stored as a boolean value: {record["ride_id"]}")
-        results_dict["bool_as_number"] += 1
+        if record["ride_id"] <= 0:
+          errors.append(f"This line has an invalid ride_id {record['ride_id']}")
+          results_dict["out_of_range"]
+      # Check to see if the ride ID value one is represented as a boolean value
+        if isinstance(record["ride_id"], bool):
+          errors.append(f"This ride ID value is stored as a boolean value: {record["ride_id"]}")
+          results_dict["bool_as_number"] += 1
 
   ### Validate payment field
   if record["payment"] not in PAYMENTS:
@@ -148,8 +145,7 @@ def validate_record(record: dict[str, object],
   if isinstance(record["rating"], bool):
     errors.append(f"This rating value is stored as a boolean value: {record["rating"]}")
     results_dict["bool_as_number"] += 1
-  elif isinstance(record["rating"], int):
-    if record["rating"] < 1 or record["rating"] > 5:
+  if isinstance(record["rating"], int) and record["rating"] < 1 or record["rating"] > 5:
       errors.append(f"The record has an out-of-bounds rating value: {record['rating']}")
       results_dict["out_of_range"] += 1
 

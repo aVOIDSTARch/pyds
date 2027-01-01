@@ -3,8 +3,13 @@
 """Test the levenshtein distance module"""
 
 # Imports
-from pyds.days.day11_first_class_functions.fuzzy import naive_levenshtein, levenshtein, best_match, CATEGORIES, MatchResults
-
+from pyds.days.day11_first_class_functions.fuzzy import (
+  CATEGORIES,
+  MatchResults,
+  best_match,
+  levenshtein,
+  naive_levenshtein,
+)
 
 # Test Data
 word1: str = "a"

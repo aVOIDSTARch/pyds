@@ -3,10 +3,12 @@
 """Levenshtein Distance functions"""
 
 # Imports
-from functools import cache
-from pyds.utils.normalize import norm_nfc
-from typing import NamedTuple
 from collections.abc import Sequence
+from functools import cache
+from typing import NamedTuple
+
+from pyds.utils.normalize import norm_nfc
+
 
 # Shared Data
 class MatchResults(NamedTuple):
