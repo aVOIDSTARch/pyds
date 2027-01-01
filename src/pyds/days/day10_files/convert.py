@@ -145,7 +145,7 @@ def validate_record(record: dict[str, object],
   if isinstance(record["rating"], bool):
     errors.append(f"This rating value is stored as a boolean value: {record["rating"]}")
     results_dict["bool_as_number"] += 1
-  if isinstance(record["rating"], int) and record["rating"] < 1 or record["rating"] > 5:
+  if isinstance(record["rating"], int) and (record["rating"] < 1 or record["rating"] > 5):
       errors.append(f"The record has an out-of-bounds rating value: {record['rating']}")
       results_dict["out_of_range"] += 1
 

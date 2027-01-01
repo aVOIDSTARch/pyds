@@ -15,20 +15,20 @@ class MatchResults(NamedTuple):
   choice: str | None
   distance: int
 
-CATEGORIES: Sequence = ["electronics", "books", "clothing", "home & garden", "toys", "groceries", "sports"]
+CATEGORIES: Sequence[str] = ["electronics", "books", "clothing", "home & garden", "toys", "groceries", "sports"]
 
 # Functions
 
 ## Insert a character in a string
-def naive_lev_insert_char(word_a: str, word_b: str) -> str:
+def naive_lev_insert_char(word_a: str, word_b: str) -> int:
   return naive_levenshtein(word_a, word_b[1:]) + 1
 
 ## Delete a character in a string
-def naive_lev_delete_char(word_a: str, word_b: str) -> str:
+def naive_lev_delete_char(word_a: str, word_b: str) -> int:
   return naive_levenshtein(word_a[1:], word_b) + 1
 
 ## Substitute a character in a string
-def naive_lev_substitute_char(word_a: str, word_b: str) -> str:
+def naive_lev_substitute_char(word_a: str, word_b: str) -> int:
   return naive_levenshtein(word_a[1:], word_b[1:]) + (word_a[0] != word_b[0])
 
 ## Naive implementation of a Levenshtein distance calculator

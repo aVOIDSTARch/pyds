@@ -7,6 +7,7 @@ import csv
 import logging
 from collections import Counter
 from datetime import datetime
+from math import inf, isnan
 from pathlib import Path
 from typing import NamedTuple
 
@@ -24,6 +25,14 @@ class Reading(NamedTuple):
     temperature_c: float
     humidity_pct: float
 
+### Header
+headers: list[str] = [
+  "sensor_id",
+  "timestamp",
+  "temperature_c",
+  "humidity_pct"
+  ]
+
 ## Module Functions
 
 ### Parse a Number from a string in the file
@@ -34,8 +43,8 @@ def parse_number(text: str, name: str, low: float, high: float) -> float:
     except(ValueError) as err:
       raise RowError("%s: not a number: %s", name, text) from err
     else:
-      if value.isfinite():
-        if value.isnan():
+      if value != inf:
+        if isnan(value):
           raise RowError("%s: nan: %s", name, text)
         elif value < low or value > high:
           raise RowError("%s: out of range: %s", name, text)
@@ -48,13 +57,15 @@ def parse_number(text: str, name: str, low: float, high: float) -> float:
 ### Parse a row in the file for proper values
 #### Raises RowError
 def parse_row(fields: list[str]) -> Reading:
-  row: Reading = Reading()
+
   if len(fields) == 4:
-    Reading.sensor_id = fields[0]
-    row.timestamp = datetime.fromisoformat(fields[1])
-    row.temperature_c = parse_number(fields[2], 'temperature_c', -50, 60)
-    row.humidity_pct = parse_number(fields[3], 'humidity_pct', 0, 100)
-    return row
+    try:
+      return Reading(fields[0],
+                    datetime.fromisoformat(fields[1]),
+                    parse_number(fields[2], 'temperature_c', -50, 60),
+                    parse_number(fields[3], 'humidity_pct', 0, 100))
+    except(ValueError) as err:
+      raise RowError(("Datetime has incorrect value: %s", fields[1])) from err
   else:
     raise RowError("Either too many or too few fields in row")
 
@@ -62,7 +73,7 @@ def parse_row(fields: list[str]) -> Reading:
 #### Raises LoaderError
 #### Raises HeaderError
 def load_readings(src: Path, quarantine: Path) -> tuple[list[Reading], Counter[str]]:
-  header: str = ''
+  header: list[str] = []
   readings_list: list[Reading] = []
   result_counter: Counter[str] = Counter({'loaded': 0, 'quarantined': 0, 'blank': 0})
   try:
@@ -72,26 +83,28 @@ def load_readings(src: Path, quarantine: Path) -> tuple[list[Reading], Counter[s
       ):
         reader = csv.reader(src_file)
         writer = csv.writer(quarantine_file)
-        writer.writerow()
         try:
           result_counter["loaded"] += 1
           header = next(reader) # the first row: a list[str]
         except(Exception) as err:
           raise HeaderError("The header for this file is missing or malformed") from err
         else:
-          # each later row: a list[str]
-          for fields in reader:
-            try:
-              reading: Reading = parse_row(fields)
-            except(RowError) as err:
-              result_counter["quarantined"] += 1
-              writer.writerow(('Bad row at %d: %s', err.lineno, fields), err)
-            else:
-              if fields == []:
-                result_counter["blank"] += 1
+          if header == headers:
+            # each later row: a list[str]
+            for line_no, fields in enumerate(reader, start=2):
+              try:
+                reading: Reading = parse_row(fields)
+              except(RowError) as err:
+                result_counter["quarantined"] += 1
+                writer.writerow([('Bad row at %d: %s', line_no, fields), err])
               else:
-                result_counter["loaded"] += 1
-                readings_list.append(reading)
+                if fields == []:
+                  result_counter["blank"] += 1
+                else:
+                  result_counter["loaded"] += 1
+                  readings_list.append(reading)
+          else:
+            raise HeaderError('Header does not contain the correct strings')
   except(FileNotFoundError) as err:
     raise LoaderError("The file failed to load") from err
 
