@@ -5,9 +5,10 @@
 # Imports
 import csv
 import logging
-from collections import Counter, NamedTuple
+from collections import Counter
 from datetime import datetime
 from pathlib import Path
+from typing import NamedTuple
 
 from pyds.utils.exceptions import HeaderError, LoaderError, RowError
 
