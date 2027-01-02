@@ -79,33 +79,37 @@ def load_readings(src: Path, quarantine: Path) -> tuple[list[Reading], Counter[s
   try:
     with (
       open(src, encoding="utf-8", newline="") as src_file,
-      open(quarantine, encoding="utf-8", newline="") as quarantine_file
+      open(quarantine, 'w', encoding="utf-8",  newline="") as quarantine_file
       ):
         reader = csv.reader(src_file)
         writer = csv.writer(quarantine_file)
         try:
-          result_counter["loaded"] += 1
           header = next(reader) # the first row: a list[str]
         except(Exception) as err:
+          logger.warning("%s", err)
           raise HeaderError("The header for this file is missing or malformed") from err
         else:
           if header == headers:
             # each later row: a list[str]
             for line_no, fields in enumerate(reader, start=2):
               try:
+                if fields == []:
+                  result_counter["blank"] += 1
+                  continue
                 reading: Reading = parse_row(fields)
               except(RowError) as err:
                 result_counter["quarantined"] += 1
+                logger.warning("line %d: %s", line_no, err)
                 writer.writerow([('Bad row at %d: %s', line_no, fields), err])
               else:
-                if fields == []:
-                  result_counter["blank"] += 1
-                else:
-                  result_counter["loaded"] += 1
-                  readings_list.append(reading)
+                result_counter["loaded"] += 1
+                readings_list.append(reading)
           else:
+            error: str = 'Header does not contain the correct strings'
+            logger.warning("%s", error)
             raise HeaderError('Header does not contain the correct strings')
   except(FileNotFoundError) as err:
+    logger.warning("%s", err)
     raise LoaderError("The file failed to load") from err
 
   return (readings_list, result_counter)
